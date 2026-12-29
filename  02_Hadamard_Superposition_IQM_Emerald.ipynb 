@@ -1,0 +1,361 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/ZayadSada/IQM-Quantum-Experiments/blob/main/%2002_Hadamard_Superposition_IQM_Emerald.ipynb%20\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "ziXpo0MSQzf9",
+        "outputId": "43f3ef8a-7331-4ec5-b545-27ab27883827"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Collecting iqm-client[qiskit]\n",
+            "  Downloading iqm_client-37.1.1-py3-none-any.whl.metadata (22 kB)\n",
+            "Collecting iqm-exa-common<30.0.0,>=29.2.1 (from iqm-client[qiskit])\n",
+            "  Downloading iqm_exa_common-29.2.1-py3-none-any.whl.metadata (8.1 kB)\n",
+            "Collecting iqm-pulla<18.0.0,>=17.0.1 (from iqm-client[qiskit])\n",
+            "  Downloading iqm_pulla-17.0.1-py3-none-any.whl.metadata (21 kB)\n",
+            "Collecting iqm-pulse<17.0.0,>=16.1.1 (from iqm-client[qiskit])\n",
+            "  Downloading iqm_pulse-16.1.1-py3-none-any.whl.metadata (4.0 kB)\n",
+            "Collecting iqm-station-control-client<16.0.0,>=15.1.1 (from iqm-client[qiskit])\n",
+            "  Downloading iqm_station_control_client-15.1.1-py3-none-any.whl.metadata (6.8 kB)\n",
+            "Requirement already satisfied: numpy<3,>=2.2 in /usr/local/lib/python3.13/dist-packages (from iqm-client[qiskit]) (2.4.6)\n",
+            "Collecting packaging<25,>=24.0 (from iqm-client[qiskit])\n",
+            "  Downloading packaging-24.2-py3-none-any.whl.metadata (3.2 kB)\n",
+            "Collecting pydantic<2.13.0,>=2.12.4 (from iqm-client[qiskit])\n",
+            "  Downloading pydantic-2.12.5-py3-none-any.whl.metadata (90 kB)\n",
+            "Requirement already satisfied: requests<3,>=2.32.3 in /usr/local/lib/python3.13/dist-packages (from iqm-client[qiskit]) (2.34.2)\n",
+            "Collecting qiskit-aer<0.18,>=0.13.1 (from iqm-client[qiskit])\n",
+            "  Downloading qiskit_aer-0.17.2-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (8.3 kB)\n",
+            "Collecting qiskit<2.2,>=1.0 (from iqm-client[qiskit])\n",
+            "  Downloading qiskit-2.1.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (12 kB)\n",
+            "Collecting iqm-data-definitions<4.0.0,>=3.3.1 (from iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit])\n",
+            "  Downloading iqm_data_definitions-3.3.1-py3-none-any.whl.metadata (3.3 kB)\n",
+            "Requirement already satisfied: jinja2<4,>=3.1.6 in /usr/local/lib/python3.13/dist-packages (from iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit]) (3.1.6)\n",
+            "Requirement already satisfied: python-dotenv<2,>=1.0 in /usr/local/lib/python3.13/dist-packages (from iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit]) (1.2.4)\n",
+            "Collecting ruamel-yaml<0.20,>=0.17.32 (from iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit])\n",
+            "  Downloading ruamel_yaml-0.19.1-py3-none-any.whl.metadata (16 kB)\n",
+            "Requirement already satisfied: six<2,>=1.16.0 in /usr/local/lib/python3.13/dist-packages (from iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit]) (1.17.0)\n",
+            "Collecting types-requests (from iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit])\n",
+            "  Downloading types_requests-2.33.0.20261030-py3-none-any.whl.metadata (2.2 kB)\n",
+            "Collecting types-six (from iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit])\n",
+            "  Downloading types_six-1.17.0.20261008-py3-none-any.whl.metadata (1.8 kB)\n",
+            "Requirement already satisfied: typing-extensions>=4.5.0 in /usr/local/lib/python3.13/dist-packages (from iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit]) (4.16.0)\n",
+            "Requirement already satisfied: xarray>=2024.10.0 in /usr/local/lib/python3.13/dist-packages (from iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit]) (2025.12.0)\n",
+            "Requirement already satisfied: protobuf<8.0,>=6.33.6 in /usr/local/lib/python3.13/dist-packages (from iqm-data-definitions<4.0.0,>=3.3.1->iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit]) (6.33.6)\n",
+            "Collecting scipy-stubs (from iqm-data-definitions<4.0.0,>=3.3.1->iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit])\n",
+            "  Downloading scipy_stubs-1.18.1.3-py3-none-any.whl.metadata (34 kB)\n",
+            "Requirement already satisfied: scipy<2.0,>=1.11.4 in /usr/local/lib/python3.13/dist-packages (from iqm-data-definitions<4.0.0,>=3.3.1->iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit]) (1.16.3)\n",
+            "Collecting types-protobuf (from iqm-data-definitions<4.0.0,>=3.3.1->iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit])\n",
+            "  Downloading types_protobuf-7.37.0.20261227-py3-none-any.whl.metadata (2.3 kB)\n",
+            "Collecting pylatexenc<3,>=2.10 (from iqm-pulla<18.0.0,>=17.0.1->iqm-client[qiskit])\n",
+            "  Downloading pylatexenc-2.12-py2.py3-none-any.whl.metadata (3.9 kB)\n",
+            "Collecting python-rapidjson<2,>=1.25 (from iqm-pulse<17.0.0,>=16.1.1->iqm-client[qiskit])\n",
+            "  Downloading python_rapidjson-1.26-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (27 kB)\n",
+            "Requirement already satisfied: grpcio<2,>=1.65.4 in /usr/local/lib/python3.13/dist-packages (from iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit]) (1.86.1)\n",
+            "Collecting opentelemetry-exporter-otlp<2,>=1.25.0 (from iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit])\n",
+            "  Downloading opentelemetry_exporter_otlp-1.46.2-py3-none-any.whl.metadata (2.4 kB)\n",
+            "Requirement already satisfied: pyyaml<7,>=6.0 in /usr/local/lib/python3.13/dist-packages (from iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit]) (6.0.5)\n",
+            "Requirement already satisfied: tqdm<5,>=4.59.0 in /usr/local/lib/python3.13/dist-packages (from iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit]) (4.67.3)\n",
+            "Collecting types-tqdm (from iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit])\n",
+            "  Downloading types_tqdm-4.70.0.20261227-py3-none-any.whl.metadata (2.4 kB)\n",
+            "Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.13/dist-packages (from jinja2<4,>=3.1.6->iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit]) (3.0.4)\n",
+            "Collecting opentelemetry-exporter-otlp-proto-grpc==1.46.2 (from opentelemetry-exporter-otlp<2,>=1.25.0->iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit])\n",
+            "  Downloading opentelemetry_exporter_otlp_proto_grpc-1.46.2-py3-none-any.whl.metadata (2.7 kB)\n",
+            "Collecting opentelemetry-exporter-otlp-proto-http==1.46.2 (from opentelemetry-exporter-otlp<2,>=1.25.0->iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit])\n",
+            "  Downloading opentelemetry_exporter_otlp_proto_http-1.46.2-py3-none-any.whl.metadata (3.1 kB)\n",
+            "Requirement already satisfied: googleapis-common-protos~=1.57 in /usr/local/lib/python3.13/dist-packages (from opentelemetry-exporter-otlp-proto-grpc==1.46.2->opentelemetry-exporter-otlp<2,>=1.25.0->iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit]) (1.76.0)\n",
+            "Requirement already satisfied: opentelemetry-api~=1.15 in /usr/local/lib/python3.13/dist-packages (from opentelemetry-exporter-otlp-proto-grpc==1.46.2->opentelemetry-exporter-otlp<2,>=1.25.0->iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit]) (1.45.2)\n",
+            "Collecting opentelemetry-exporter-otlp-common==0.67b2 (from opentelemetry-exporter-otlp-proto-grpc==1.46.2->opentelemetry-exporter-otlp<2,>=1.25.0->iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit])\n",
+            "  Downloading opentelemetry_exporter_otlp_common-0.67b2-py3-none-any.whl.metadata (2.0 kB)\n",
+            "Collecting opentelemetry-exporter-otlp-proto-common==1.46.2 (from opentelemetry-exporter-otlp-proto-grpc==1.46.2->opentelemetry-exporter-otlp<2,>=1.25.0->iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit])\n",
+            "  Downloading opentelemetry_exporter_otlp_proto_common-1.46.2-py3-none-any.whl.metadata (1.9 kB)\n",
+            "Collecting opentelemetry-proto==1.46.2 (from opentelemetry-exporter-otlp-proto-grpc==1.46.2->opentelemetry-exporter-otlp<2,>=1.25.0->iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit])\n",
+            "  Downloading opentelemetry_proto-1.46.2-py3-none-any.whl.metadata (2.4 kB)\n",
+            "Collecting opentelemetry-sdk~=1.46.2 (from opentelemetry-exporter-otlp-proto-grpc==1.46.2->opentelemetry-exporter-otlp<2,>=1.25.0->iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit])\n",
+            "  Downloading opentelemetry_sdk-1.46.2-py3-none-any.whl.metadata (1.7 kB)\n",
+            "Collecting opentelemetry-exporter-http-transport==0.67b2 (from opentelemetry-exporter-http-transport[requests]==0.67b2->opentelemetry-exporter-otlp-proto-http==1.46.2->opentelemetry-exporter-otlp<2,>=1.25.0->iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit])\n",
+            "  Downloading opentelemetry_exporter_http_transport-0.67b2-py3-none-any.whl.metadata (2.9 kB)\n",
+            "Collecting opentelemetry-api~=1.15 (from opentelemetry-exporter-otlp-proto-grpc==1.46.2->opentelemetry-exporter-otlp<2,>=1.25.0->iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit])\n",
+            "  Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)\n",
+            "Collecting opentelemetry-semantic-conventions==0.67b2 (from opentelemetry-sdk~=1.46.2->opentelemetry-exporter-otlp-proto-grpc==1.46.2->opentelemetry-exporter-otlp<2,>=1.25.0->iqm-station-control-client<16.0.0,>=15.1.1->iqm-client[qiskit])\n",
+            "  Downloading opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl.metadata (2.5 kB)\n",
+            "Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.13/dist-packages (from pydantic<2.13.0,>=2.12.4->iqm-client[qiskit]) (0.8.0)\n",
+            "Collecting pydantic-core==2.41.5 (from pydantic<2.13.0,>=2.12.4->iqm-client[qiskit])\n",
+            "  Downloading pydantic_core-2.41.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)\n",
+            "Requirement already satisfied: typing-inspection>=0.4.2 in /usr/local/lib/python3.13/dist-packages (from pydantic<2.13.0,>=2.12.4->iqm-client[qiskit]) (0.4.5)\n",
+            "Collecting rustworkx>=0.15.0 (from qiskit<2.2,>=1.0->iqm-client[qiskit])\n",
+            "  Downloading rustworkx-0.18.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (10 kB)\n",
+            "Requirement already satisfied: dill>=0.3 in /usr/local/lib/python3.13/dist-packages (from qiskit<2.2,>=1.0->iqm-client[qiskit]) (0.4.1)\n",
+            "Collecting stevedore>=3.0.0 (from qiskit<2.2,>=1.0->iqm-client[qiskit])\n",
+            "  Downloading stevedore-5.10.0-py3-none-any.whl.metadata (2.3 kB)\n",
+            "Requirement already satisfied: psutil>=5 in /usr/local/lib/python3.13/dist-packages (from qiskit-aer<0.18,>=0.13.1->iqm-client[qiskit]) (5.9.5)\n",
+            "Requirement already satisfied: python-dateutil>=2.8.0 in /usr/local/lib/python3.13/dist-packages (from qiskit-aer<0.18,>=0.13.1->iqm-client[qiskit]) (2.9.0.post0)\n",
+            "Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.13/dist-packages (from requests<3,>=2.32.3->iqm-client[qiskit]) (3.4.9)\n",
+            "Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.13/dist-packages (from requests<3,>=2.32.3->iqm-client[qiskit]) (3.22)\n",
+            "Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.13/dist-packages (from requests<3,>=2.32.3->iqm-client[qiskit]) (2.8.1)\n",
+            "Requirement already satisfied: certifi>=2023.5.7 in /usr/local/lib/python3.13/dist-packages (from requests<3,>=2.32.3->iqm-client[qiskit]) (2026.11.20)\n",
+            "Requirement already satisfied: pandas>=2.2 in /usr/local/lib/python3.13/dist-packages (from xarray>=2024.10.0->iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit]) (2.2.3)\n",
+            "Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.13/dist-packages (from pandas>=2.2->xarray>=2024.10.0->iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit]) (2025.2)\n",
+            "Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.13/dist-packages (from pandas>=2.2->xarray>=2024.10.0->iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit]) (2026.6)\n",
+            "Collecting optype<0.22,>=0.19.0 (from optype[numpy]<0.22,>=0.19.0->scipy-stubs->iqm-data-definitions<4.0.0,>=3.3.1->iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit])\n",
+            "  Downloading optype-0.20.1-py3-none-any.whl.metadata (5.2 kB)\n",
+            "Collecting numpy-typing-compat<20261210,>=20260602.2.0 (from optype[numpy]<0.22,>=0.19.0->scipy-stubs->iqm-data-definitions<4.0.0,>=3.3.1->iqm-exa-common<30.0.0,>=29.2.1->iqm-client[qiskit])\n",
+            "  Downloading numpy_typing_compat-20261209.2.6-py3-none-any.whl.metadata (7.0 kB)\n",
+            "INFO: pip is looking at multiple versions of numpy-typing-compat to determine which version is compatible with other requirements. This could take a while.\n",
+            "  Downloading numpy_typing_compat-20261209.2.5-py3-none-any.whl.metadata (7.0 kB)\n",
+            "Collecting numpy<3,>=2.2 (from iqm-client[qiskit])\n",
+            "  Downloading numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)\n",
+            "Downloading iqm_client-37.1.1-py3-none-any.whl (290 kB)\n",
+            "Downloading iqm_exa_common-29.2.1-py3-none-any.whl (108 kB)\n",
+            "Downloading iqm_data_definitions-3.3.1-py3-none-any.whl (83 kB)\n",
+            "Downloading iqm_pulla-17.0.1-py3-none-any.whl (165 kB)\n",
+            "Downloading iqm_pulse-16.1.1-py3-none-any.whl (453 kB)\n",
+            "Downloading iqm_station_control_client-15.1.1-py3-none-any.whl (110 kB)\n",
+            "Downloading opentelemetry_exporter_otlp-1.46.2-py3-none-any.whl (6.7 kB)\n",
+            "Downloading opentelemetry_exporter_otlp_proto_grpc-1.46.2-py3-none-any.whl (20 kB)\n",
+            "Downloading opentelemetry_exporter_otlp_common-0.67b2-py3-none-any.whl (12 kB)\n",
+            "Downloading opentelemetry_exporter_otlp_proto_common-1.46.2-py3-none-any.whl (15 kB)\n",
+            "Downloading opentelemetry_exporter_otlp_proto_http-1.46.2-py3-none-any.whl (22 kB)\n",
+            "Downloading opentelemetry_exporter_http_transport-0.67b2-py3-none-any.whl (14 kB)\n",
+            "Downloading opentelemetry_proto-1.46.2-py3-none-any.whl (72 kB)\n",
+            "Downloading opentelemetry_sdk-1.46.2-py3-none-any.whl (143 kB)\n",
+            "Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)\n",
+            "Downloading opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl (223 kB)\n",
+            "Downloading packaging-24.2-py3-none-any.whl (65 kB)\n",
+            "Downloading pydantic-2.12.5-py3-none-any.whl (463 kB)\n",
+            "Downloading pydantic_core-2.41.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)\n",
+            "\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m2.1/2.1 MB\u001b[0m \u001b[31m72.3 MB/s\u001b[0m  \u001b[33m0:00:00\u001b[0m\n",
+            "\u001b[?25hDownloading pylatexenc-2.12-py2.py3-none-any.whl (140 kB)\n",
+            "Downloading python_rapidjson-1.26-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (1.8 MB)\n",
+            "\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m1.8/1.8 MB\u001b[0m \u001b[31m52.4 MB/s\u001b[0m  \u001b[33m0:00:00\u001b[0m\n",
+            "\u001b[?25hDownloading qiskit-2.1.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (7.4 MB)\n",
+            "\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m7.4/7.4 MB\u001b[0m \u001b[31m96.2 MB/s\u001b[0m  \u001b[33m0:00:00\u001b[0m\n",
+            "\u001b[?25hDownloading qiskit_aer-0.17.2-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.4 MB)\n",
+            "\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m12.4/12.4 MB\u001b[0m \u001b[31m109.0 MB/s\u001b[0m  \u001b[33m0:00:00\u001b[0m\n",
+            "\u001b[?25hDownloading ruamel_yaml-0.19.1-py3-none-any.whl (118 kB)\n",
+            "Downloading rustworkx-0.18.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.4 MB)\n",
+            "\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m2.4/2.4 MB\u001b[0m \u001b[31m77.8 MB/s\u001b[0m  \u001b[33m0:00:00\u001b[0m\n",
+            "\u001b[?25hDownloading stevedore-5.10.0-py3-none-any.whl (56 kB)\n",
+            "Downloading scipy_stubs-1.18.1.3-py3-none-any.whl (680 kB)\n",
+            "\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m680.7/680.7 kB\u001b[0m \u001b[31m25.2 MB/s\u001b[0m  \u001b[33m0:00:00\u001b[0m\n",
+            "\u001b[?25hDownloading optype-0.20.1-py3-none-any.whl (142 kB)\n",
+            "Downloading numpy_typing_compat-20261209.2.5-py3-none-any.whl (5.9 kB)\n",
+            "Downloading numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)\n",
+            "\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m15.7/15.7 MB\u001b[0m \u001b[31m139.3 MB/s\u001b[0m  \u001b[33m0:00:00\u001b[0m\n",
+            "\u001b[?25hDownloading types_protobuf-7.37.0.20261227-py3-none-any.whl (90 kB)\n",
+            "Downloading types_requests-2.33.0.20261030-py3-none-any.whl (21 kB)\n",
+            "Downloading types_six-1.17.0.20261008-py3-none-any.whl (19 kB)\n",
+            "Downloading types_tqdm-4.70.0.20261227-py3-none-any.whl (25 kB)\n",
+            "Installing collected packages: pylatexenc, types-tqdm, types-six, types-requests, types-protobuf, stevedore, ruamel-yaml, python-rapidjson, pydantic-core, packaging, optype, opentelemetry-proto, opentelemetry-api, numpy, rustworkx, pydantic, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, opentelemetry-exporter-http-transport, numpy-typing-compat, qiskit, opentelemetry-sdk, scipy-stubs, qiskit-aer, opentelemetry-exporter-otlp-common, opentelemetry-exporter-otlp-proto-http, opentelemetry-exporter-otlp-proto-grpc, iqm-data-definitions, opentelemetry-exporter-otlp, iqm-exa-common, iqm-pulse, iqm-station-control-client, iqm-pulla, iqm-client\n",
+            "\u001b[2K  Attempting uninstall: pydantic-core\n",
+            "\u001b[2K    Found existing installation: pydantic_core 2.50.5\n",
+            "\u001b[2K    Uninstalling pydantic_core-2.50.5:\n",
+            "\u001b[2K      Successfully uninstalled pydantic_core-2.50.5\n",
+            "\u001b[2K  Attempting uninstall: packaging\n",
+            "\u001b[2K    Found existing installation: packaging 26.4\n",
+            "\u001b[2K    Uninstalling packaging-26.4:\n",
+            "\u001b[2K      Successfully uninstalled packaging-26.4\n",
+            "\u001b[2K  Attempting uninstall: opentelemetry-proto\n",
+            "\u001b[2K    Found existing installation: opentelemetry-proto 1.46.1\n",
+            "\u001b[2K    Uninstalling opentelemetry-proto-1.46.1:\n",
+            "\u001b[2K      Successfully uninstalled opentelemetry-proto-1.46.1\n",
+            "\u001b[2K  Attempting uninstall: opentelemetry-api\n",
+            "\u001b[2K    Found existing installation: opentelemetry-api 1.45.2\n",
+            "\u001b[2K    Uninstalling opentelemetry-api-1.45.2:\n",
+            "\u001b[2K      Successfully uninstalled opentelemetry-api-1.45.2\n",
+            "\u001b[2K  Attempting uninstall: numpy\n",
+            "\u001b[2K    Found existing installation: numpy 2.4.6\n",
+            "\u001b[2K    Uninstalling numpy-2.4.6:\n",
+            "\u001b[2K      Successfully uninstalled numpy-2.4.6\n",
+            "\u001b[2K  Attempting uninstall: pydantic\n",
+            "\u001b[2K    Found existing installation: pydantic 2.14.4\n",
+            "\u001b[2K    Uninstalling pydantic-2.14.4:\n",
+            "\u001b[2K      Successfully uninstalled pydantic-2.14.4\n",
+            "\u001b[2K  Attempting uninstall: opentelemetry-semantic-conventions\n",
+            "\u001b[2K    Found existing installation: opentelemetry-semantic-conventions 0.66b2\n",
+            "\u001b[2K    Uninstalling opentelemetry-semantic-conventions-0.66b2:\n",
+            "\u001b[2K      Successfully uninstalled opentelemetry-semantic-conventions-0.66b2\n",
+            "\u001b[2K  Attempting uninstall: opentelemetry-exporter-otlp-proto-common\n",
+            "\u001b[2K    Found existing installation: opentelemetry-exporter-otlp-proto-common 1.46.1\n",
+            "\u001b[2K    Uninstalling opentelemetry-exporter-otlp-proto-common-1.46.1:\n",
+            "\u001b[2K      Successfully uninstalled opentelemetry-exporter-otlp-proto-common-1.46.1\n",
+            "\u001b[2K  Attempting uninstall: opentelemetry-sdk\n",
+            "\u001b[2K    Found existing installation: opentelemetry-sdk 1.45.2\n",
+            "\u001b[2K    Uninstalling opentelemetry-sdk-1.45.2:\n",
+            "\u001b[2K      Successfully uninstalled opentelemetry-sdk-1.45.2\n",
+            "\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m34/34\u001b[0m [iqm-client]\n",
+            "\u001b[1A\u001b[2K\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n",
+            "google-adk 2.16.1 requires opentelemetry-api<=1.45.2,>=1.39, but you have opentelemetry-api 1.46.2 which is incompatible.\n",
+            "google-adk 2.16.1 requires opentelemetry-sdk<=1.45.2,>=1.39, but you have opentelemetry-sdk 1.46.2 which is incompatible.\n",
+            "numba 0.64.0 requires numpy<2.5,>=1.22, but you have numpy 2.5.5 which is incompatible.\u001b[0m\u001b[31m\n",
+            "\u001b[0mSuccessfully installed iqm-client-37.1.1 iqm-data-definitions-3.3.1 iqm-exa-common-29.2.1 iqm-pulla-17.0.1 iqm-pulse-16.1.1 iqm-station-control-client-15.1.1 numpy-2.5.5 numpy-typing-compat-20261209.2.5 opentelemetry-api-1.46.2 opentelemetry-exporter-http-transport-0.67b2 opentelemetry-exporter-otlp-1.46.2 opentelemetry-exporter-otlp-common-0.67b2 opentelemetry-exporter-otlp-proto-common-1.46.2 opentelemetry-exporter-otlp-proto-grpc-1.46.2 opentelemetry-exporter-otlp-proto-http-1.46.2 opentelemetry-proto-1.46.2 opentelemetry-sdk-1.46.2 opentelemetry-semantic-conventions-0.67b2 optype-0.20.1 packaging-24.2 pydantic-2.12.5 pydantic-core-2.41.5 pylatexenc-2.12 python-rapidjson-1.26 qiskit-2.1.2 qiskit-aer-0.17.2 ruamel-yaml-0.19.1 rustworkx-0.18.1 scipy-stubs-1.18.1.3 stevedore-5.10.0 types-protobuf-7.37.0.20261227 types-requests-2.33.0.20261030 types-six-1.17.0.20261008 types-tqdm-4.70.0.20261227\n"
+          ]
+        }
+      ],
+      "source": [
+        "!pip install \"iqm-client[qiskit]\""
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "background_save": true
+        },
+        "id": "YLBk88kJSK9W",
+        "outputId": "926122a7-01ad-477f-be1c-9683e5d3cb77"
+      },
+      "outputs": [
+        {
+          "ename": "AuthenticationError",
+          "evalue": "Missing or invalid authentication credentials",
+          "output_type": "error",
+          "traceback": [
+            "\u001b[0;31m---------------------------------------------------------------------------\u001b[0m",
+            "\u001b[0;31mAuthenticationError\u001b[0m                       Traceback (most recent call last)",
+            "\u001b[0;32m/tmp/ipykernel_3372/1012307244.py\u001b[0m in \u001b[0;36m<cell line: 0>\u001b[0;34m()\u001b[0m\n\u001b[1;32m      8\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m      9\u001b[0m \u001b[0mprovider\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mIQMProvider\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m\"https://resonance.iqm.tech\"\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mquantum_computer\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0;34m\"emerald\"\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m---> 10\u001b[0;31m \u001b[0mbackend\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mprovider\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mget_backend\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m     11\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m     12\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/iqm/qiskit_iqm/iqm_provider.py\u001b[0m in \u001b[0;36mget_backend\u001b[0;34m(self, name, calibration_set_id, use_metrics)\u001b[0m\n\u001b[1;32m    426\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    427\u001b[0m         \"\"\"\n\u001b[0;32m--> 428\u001b[0;31m         iqm_client = IQMClient.from_url(\n\u001b[0m\u001b[1;32m    429\u001b[0m             \u001b[0miqm_server_url\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0murl\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    430\u001b[0m             \u001b[0mquantum_computer\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mquantum_computer\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/iqm/iqm_client/iqm_client.py\u001b[0m in \u001b[0;36mfrom_url\u001b[0;34m(iqm_server_url, quantum_computer, token, tokens_file, client_signature)\u001b[0m\n\u001b[1;32m    150\u001b[0m         \u001b[0;31m# (a requests.Session is not thread-safe) and can be closed independently.\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    151\u001b[0m         return IQMClient(\n\u001b[0;32m--> 152\u001b[0;31m             \u001b[0mexecutor\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mIQMServerExecutor\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mclient\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mnew_client\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    153\u001b[0m             \u001b[0mstorage\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mIQMServerStorage\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mclient\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mnew_client\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    154\u001b[0m         )\n",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/iqm/iqm_client/iqm_client.py\u001b[0m in \u001b[0;36mnew_client\u001b[0;34m()\u001b[0m\n\u001b[1;32m    139\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    140\u001b[0m         \u001b[0;32mdef\u001b[0m \u001b[0mnew_client\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m)\u001b[0m \u001b[0;34m->\u001b[0m \u001b[0mIQMServerClient\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m--> 141\u001b[0;31m             return IQMServerClient(\n\u001b[0m\u001b[1;32m    142\u001b[0m                 \u001b[0miqm_server_url\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0miqm_server_url\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    143\u001b[0m                 \u001b[0mquantum_computer\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mquantum_computer\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/iqm/iqm_server_client/iqm_server_client.py\u001b[0m in \u001b[0;36m__init__\u001b[0;34m(self, iqm_server_url, quantum_computer, token, tokens_file, client_signature, enable_opentelemetry, timeout)\u001b[0m\n\u001b[1;32m    111\u001b[0m         \u001b[0;31m# self._proxy_path: it must already exist (as None, a non-station-proxied request) at that point.\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    112\u001b[0m         \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0m_proxy_path\u001b[0m\u001b[0;34m:\u001b[0m \u001b[0mstr\u001b[0m \u001b[0;34m|\u001b[0m \u001b[0;32mNone\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0;32mNone\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m--> 113\u001b[0;31m         \u001b[0mresolved_quantum_computer\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mquantum_computer_count\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0m_resolve_quantum_computer\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mquantum_computer\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    114\u001b[0m         \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0m_quantum_computer\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mresolved_quantum_computer\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0malias\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    115\u001b[0m         \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0m_proxy_path\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0m_resolve_proxy_path\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mresolved_quantum_computer\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mquantum_computer_count\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/iqm/iqm_server_client/iqm_server_client.py\u001b[0m in \u001b[0;36m_resolve_quantum_computer\u001b[0;34m(self, user_defined_quantum_computer)\u001b[0m\n\u001b[1;32m    589\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    590\u001b[0m         \"\"\"\n\u001b[0;32m--> 591\u001b[0;31m         \u001b[0mquantum_computers\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0m_get_quantum_computers\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    592\u001b[0m         \u001b[0maliases\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0;34m\", \"\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mjoin\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mqc\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0malias\u001b[0m \u001b[0;32mfor\u001b[0m \u001b[0mqc\u001b[0m \u001b[0;32min\u001b[0m \u001b[0mquantum_computers\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    593\u001b[0m         \u001b[0;32mif\u001b[0m \u001b[0muser_defined_quantum_computer\u001b[0m \u001b[0;32mis\u001b[0m \u001b[0;32mNone\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/iqm/iqm_server_client/iqm_server_client.py\u001b[0m in \u001b[0;36m_get_quantum_computers\u001b[0;34m(self)\u001b[0m\n\u001b[1;32m    198\u001b[0m     \u001b[0;32mdef\u001b[0m \u001b[0m_get_quantum_computers\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mself\u001b[0m\u001b[0;34m)\u001b[0m \u001b[0;34m->\u001b[0m \u001b[0mlist\u001b[0m\u001b[0;34m[\u001b[0m\u001b[0mQuantumComputer\u001b[0m\u001b[0;34m]\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    199\u001b[0m         \u001b[0;34m\"\"\"Get the quantum computers of the server.\"\"\"\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m--> 200\u001b[0;31m         \u001b[0mresponse\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0msend_request\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mrequests\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mget\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0;34m\"quantum-computers\"\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    201\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    202\u001b[0m         \u001b[0;31m# cast tells Mypy: \"Trust me, this is a ListQuantumComputersResponse\"\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/iqm/iqm_server_client/iqm_server_client.py\u001b[0m in \u001b[0;36msend_request\u001b[0;34m(self, http_method, url_path, headers, params, json_data, protobuf_data)\u001b[0m\n\u001b[1;32m    328\u001b[0m             \u001b[0;32mtry\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    329\u001b[0m                 \u001b[0miqm_server_error\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mIQMServerError\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mmodel_validate\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mresponse\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mjson\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m--> 330\u001b[0;31m                 \u001b[0miqm_server_error\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mraise_exception\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mresponse\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mstatus_code\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    331\u001b[0m             \u001b[0;32mexcept\u001b[0m \u001b[0;34m(\u001b[0m\u001b[0mjson\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mJSONDecodeError\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mValidationError\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    332\u001b[0m                 \u001b[0;31m# Fallback for non-JSON responses or malformed error models\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/iqm/station_control/interface/errors.py\u001b[0m in \u001b[0;36mraise_exception\u001b[0;34m(self, status_code)\u001b[0m\n\u001b[1;32m    127\u001b[0m         \u001b[0;34m\"\"\"Maps the error data to the appropriate IQMError and raises it.\"\"\"\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    128\u001b[0m         \u001b[0merror_class\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mmap_from_status_code_to_error\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mstatus_code\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m--> 129\u001b[0;31m         \u001b[0;32mraise\u001b[0m \u001b[0merror_class\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mmessage\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mmessage\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0merror_code\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0merror_code\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    130\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    131\u001b[0m     \u001b[0;34m@\u001b[0m\u001b[0mclassmethod\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;31mAuthenticationError\u001b[0m: Missing or invalid authentication credentials"
+          ]
+        }
+      ],
+      "source": [
+        "import os\n",
+        "from qiskit import QuantumCircuit, transpile\n",
+        "from iqm.qiskit_iqm import IQMProvider\n",
+        "\n",
+        "\n",
+        "os.environ[\"IQM_TOKEN\"] = \"\"\n",
+        "\n",
+        "\n",
+        "provider = IQMProvider(\"https://resonance.iqm.tech\", quantum_computer=\"emerald\")\n",
+        "backend = provider.get_backend()\n",
+        "\n",
+        "\n",
+        "qc = QuantumCircuit(1, 1)\n",
+        "\n",
+        "\n",
+        "qc.x(0)\n",
+        "\n",
+        "\n",
+        "qc.measure(0, 0)\n",
+        "\n",
+        "\n",
+        "qc_transpiled = transpile(qc, backend)\n",
+        "job = backend.run(qc_transpiled, shots=10)\n",
+        "print(\"Sakamako:\", job.result().get_counts())\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "oEpvX-1rRptU"
+      },
+      "source": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import os\n",
+        "from qiskit import QuantumCircuit, transpile\n",
+        "from iqm.qiskit_iqm import IQMProvider\n",
+        "\n",
+        "# 1. Saka Token ɗinka a nan\n",
+        "os.environ[\"IQM_TOKEN\"] = \"p8s6OqBqCMNyceBz3VnpGLcF/g6q8eblPBsssWG/R4kBoqIxtjdzh5rbHB6dwS02\"\n",
+        "\n",
+        "# 2. Haɗa kanka da kwamfutar IQM Emerald\n",
+        "url = \"https://\" + \"resonance.iqm.tech\"\n",
+        "provider = IQMProvider(url, quantum_computer=\"emerald\")\n",
+        "backend = provider.get_backend()\n",
+        "\n",
+        "# 3. Ƙirƙiri Qubit 1 (yana farawa a 0)\n",
+        "qc = QuantumCircuit(1, 1)\n",
+        "\n",
+        "# 4. Saka Hadamard Gate (domin ƙirƙirar Superposition)\n",
+        "qc.h(0)\n",
+        "\n",
+        "# 5. Auna sakamakon (Measure)\n",
+        "qc.measure(0, 0)\n",
+        "\n",
+        "# 6. Fassara code ɗin sannan a tura zuwa na'urar IQM Emerald (sau 100)\n",
+        "qc_transpiled = transpile(qc, backend)\n",
+        "job = backend.run(qc_transpiled, shots=100)\n",
+        "print(\"Sakamakon Superposition:\", job.result().get_counts())\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "cSn-VTNufqzk",
+        "outputId": "4c6a84f2-9057-4c23-bea5-6caa5f170f3e"
+      },
+      "execution_count": 8,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stderr",
+          "text": [
+            "Progress in queue:   0%|          | 0/1 [00:04<?, ?it/s]\n"
+          ]
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Sakamakon Superposition: {'0': 59, '1': 41}\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "KITSZFY-hOFC"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ],
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyPIXtTqzzuvOG01bE1AoBIM",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "display_name": "Python 3",
+      "name": "python3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 0
+}
